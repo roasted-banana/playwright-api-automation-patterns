@@ -25,8 +25,10 @@ name: On-demand
 #    decision 12. `report_as_ci` starts the same run by hand.
 on:
   schedule:
-    # 02:00 UTC daily. The UI suite reports at 02:30, so the two never race
-    # for the same minute of the dashboard's history.
+    # Asked for at 02:00 UTC daily, the UI suite at 02:30. GitHub starts a
+    # scheduled run when it gets to it, not on the minute: these have started
+    # 7 h 41 min to 8 h 56 min late (decision 12), so the half hour apart is a
+    # request, not a promise that the two never run at once.
     - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
